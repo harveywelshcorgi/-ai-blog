@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Blog Autowriter MVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1>Blog Press MVP</h1>
+          <p>자동 글쓰기 · 배치 생성 · 관리자 대시보드</p>
+        </div>
+      </div>
+      <nav class="menu">
+        <a href="#generator">글 생성기</a>
+        <a href="#dashboard">대시보드</a>
+        <a href="#results">생성 결과</a>
+      </nav>
+      <div class="sidebar-card">
+        <h3>포함 기능</h3>
+        <ul>
+          <li>키워드 기반 글 자동 생성</li>
+          <li>SEO 제목·소제목 생성</li>
+          <li>이미지 프롬프트 자동 생성</li>
+          <li>문체·톤 선택</li>
+          <li>다건 배치 생성</li>
+          <li>예약 발행용 내보내기</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">MVP READY</span>
+          <h2>AI 블로그 자동 글쓰기 프로그램</h2>
+          <p>프레스런 스타일의 운영 흐름을 참고해, 키워드 입력부터 SEO 구조화·이미지 프롬프트·배치 생성·내보내기까지 한 번에 처리하는 MVP 웹앱입니다.</p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong id="heroTotal">0</strong><span>생성 글 수</span></div>
+          <div class="stat"><strong id="heroScheduled">0</strong><span>예약 건수</span></div>
+          <div class="stat"><strong id="heroAvg">0</strong><span>평균 섹션 수</span></div>
+        </div>
+      </section>
+
+      <section id="generator" class="card grid-2">
+        <div>
+          <div class="card-header">
+            <h3>글 생성 설정</h3>
+            <span class="chip">실행형 MVP</span>
+          </div>
+          <form id="generatorForm">
+            <label>키워드 목록
+              <textarea id="keywords" placeholder="예: 워드프레스 SEO, 네이버 블로그 수익화, AI 글쓰기 자동화"></textarea>
+            </label>
+            <div class="row-2">
+              <label>톤·문체
+                <select id="tone">
+                  <option value="professional">전문적</option>
+                  <option value="friendly">친근한</option>
+                  <option value="expert">전문가형</option>
+                  <option value="sales">세일즈형</option>
+                  <option value="trendy">트렌디</option>
+                </select>
+              </label>
+              <label>글 길이
+                <select id="length">
+                  <option value="short">짧게</option>
+                  <option value="medium" selected>보통</option>
+                  <option value="long">길게</option>
+                </select>
+              </label>
+            </div>
+            <div class="row-2">
+              <label>타깃 독자
+                <input id="audience" value="초보 블로거와 1인 마케터" />
+              </label>
+              <label>콘텐츠 목표
+                <input id="contentGoal" value="검색 유입 및 리드 확보" />
+              </label>
+            </div>
+            <div class="row-2">
+              <label>키워드당 생성 개수
+                <input id="batchCount" type="number" min="1" max="5" value="2" />
+              </label>
+              <label>예약 발행 일시
+                <input id="scheduleDate" type="datetime-local" />
+              </label>
+            </div>
+            <div class="checks">
+              <label><input id="includeSeo" type="checkbox" checked /> SEO 제목·소제목 포함</label>
+              <label><input id="includeImagePrompt" type="checkbox" checked /> 이미지 프롬프트 포함</label>
+            </div>
+            <div class="actions">
+              <button type="submit" class="primary">글 생성 실행</button>
+              <button type="button" id="markdownExport">Markdown 내보내기</button>
+              <button type="button" id="csvExport">CSV 내보내기</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="dashboard" class="dashboard">
+          <div class="card-header">
+            <h3>관리자 대시보드</h3>
+            <span class="chip green">모바일 대응</span>
+          </div>
+          <div class="metrics">
+            <div class="metric-box">
+              <span>총 작업 수</span>
+              <strong id="metricTotal">0</strong>
+            </div>
+            <div class="metric-box">
+              <span>예약 발행</span>
+              <strong id="metricScheduled">0</strong>
+            </div>
+            <div class="metric-box">
+              <span>평균 섹션</span>
+              <strong id="metricAvg">0</strong>
+            </div>
+            <div class="metric-box">
+              <span>사용 톤</span>
+              <strong id="metricTone">-</strong>
+            </div>
+          </div>
+          <div class="timeline">
+            <h4>운영 흐름</h4>
+            <ol>
+              <li>키워드 입력</li>
+              <li>SEO 구조 생성</li>
+              <li>본문 초안 생성</li>
+              <li>이미지 프롬프트 생성</li>
+              <li>예약/내보내기</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="card">
+        <div class="card-header">
+          <h3>생성 결과</h3>
+          <span class="chip dark">실시간 미리보기</span>
+        </div>
+        <div id="emptyState" class="empty-state">
+          키워드를 입력하고 <strong>글 생성 실행</strong>을 누르면 결과가 여기에 표시됩니다.
+        </div>
+        <div id="resultsContainer" class="results"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
